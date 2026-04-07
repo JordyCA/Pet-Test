@@ -8,8 +8,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
@@ -19,6 +19,15 @@ public class AnimalController {
 
     private final AnimalSevice animalSevice;
 
+    @PostMapping("/pet")
+    public ResponseEntity<AnimalResponseDto.PostAnimalResponseDto> postAnimal(
+            @RequestBody AnimalResponseDto.PostAnimalRequestDto postAnimalRequest
+    ) {
+        AnimalResponseDto.PostAnimalResponseDto responseDto = animalSevice.postAnimal(postAnimalRequest);
+
+        return ResponseEntity.ok(responseDto);
+    }
+
     @GetMapping("/pet/{idPet}")
     public ResponseEntity<AnimalResponseDto.GetAnimalResponseDto> getAnimal(
             @PathVariable(required = true, name = "idPet") Integer petId
@@ -27,6 +36,5 @@ public class AnimalController {
         return ResponseEntity.ok(getAnimalDto);
     }
 
-//    @PostMapping("")
-//    public ResponseEntity<>
+
 }

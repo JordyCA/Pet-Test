@@ -9,4 +9,6 @@ public interface AnimalSevice {
 
     AnimalResponseDto.GetAnimalResponseDto getPet(Integer id);
 
+    AnimalResponseDto.PostAnimalResponseDto postAnimal(AnimalResponseDto.PostAnimalRequestDto animalRequestDto);
+
 }
