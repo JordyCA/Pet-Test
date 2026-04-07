@@ -17,27 +17,17 @@ public class AnimalSeviceImpl implements AnimalSevice {
         RestTemplate restTemplate = new RestTemplate();
 
         ResponseEntity<String> response = restTemplate.getForEntity("https://petstore.swagger.io/v2/pet/" + id, String.class);
-        System.out.println(response.getBody());
 
-        AnimalResponseDto.GetAnimalResponseDto responseAnimal = AnimalResponseDto.GetAnimalResponseDto.builder().build();
-        try {
+        Pet pet = new Gson().fromJson(response.getBody().replace("_", ""),
+                Pet.class);
 
-            Pet pet = new Gson().fromJson(response.getBody().replace("_", ""),
-                    Pet.class);
-
-         System.out.println(pet.toString());
-//
-
-
-            AnimalResponseDto.GetAnimalResponseDto responseDto = AnimalResponseDto.GetAnimalResponseDto.builder()
+        AnimalResponseDto.GetAnimalResponseDto responseAnimal = AnimalResponseDto.GetAnimalResponseDto.builder()
                 .id(pet.getId())
                 .name(pet.getName())
                 .status(pet.getStatus())
                 .build();
 
-    } catch (Exception e) {
-//            System.out.println(e.getMessage());
-     }
+
         return responseAnimal;
     }
 }
